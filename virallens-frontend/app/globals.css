@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+:where(button, input, select, textarea):focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .panel {
+    @apply min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6;
+  }
+
+  .heading {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  .btn {
+    @apply rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium enabled:hover:bg-slate-100;
+  }
+
+  .primary {
+    @apply rounded-lg bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white enabled:hover:bg-teal-900;
+  }
+
+  .label {
+    @apply block text-sm font-medium;
+  }
+
+  .field {
+    @apply mt-1.5 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm;
+  }
+
+  .error {
+    @apply text-sm text-red-700;
+  }
+}
